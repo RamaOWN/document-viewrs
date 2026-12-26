@@ -8,7 +8,8 @@
   },
   "scripts": {
     "prepare-vendor": "node scripts/prepare-vendor.js",
-    "sync": "npm run prepare-vendor && cap sync android",
+    "patch-android": "node scripts/patch-android.js",
+    "sync": "npm run prepare-vendor && cap sync android && npm run patch-android",
     "serve": "npm run prepare-vendor && npx --yes http-server www -c-1 -p 8080"
   },
   "dependencies": {
