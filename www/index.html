@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <!-- Semua koneksi ke luar diblokir: dokumen tidak bisa "menelepon" server mana pun. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="light dark">
+  <title>Document Viewer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="header">
+    <button id="btnClose" class="icon-btn" type="button" aria-label="Tutup dan kembali" hidden>
+      <svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </button>
+    <h1 id="fileName">Document Viewer</h1>
+    <button id="btnTheme" class="icon-btn" type="button" aria-label="Ganti mode gelap atau terang">
+      <svg class="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
+    </button>
+    <button id="btnOpen" class="btn" type="button">Buka File</button>
+  </header>
+
+  <nav id="tabs" hidden></nav>
+
+  <main id="viewer">
+    <section id="home" class="center">
+      <svg class="hero" viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H6zM14 2v5h5M9 12h7M9 16h7"/></svg>
+      <h2>Lihat dokumen secara offline</h2>
+      <p>PDF, DOCX, XLSX, XLS, CSV, TXT, MD, JSON, PNG, JPG, WEBP</p>
+      <button id="btnOpenHome" class="btn btn-large" type="button">Pilih File</button>
+      <p class="muted">Hanya baca. File tidak diubah dan tidak dikirim ke mana pun.</p>
+    </section>
+    <div id="content" hidden></div>
+    <section id="error" class="center" role="alert" hidden>
+      <h2 id="errorTitle"></h2>
+      <p id="errorMessage"></p>
+      <button id="btnRetry" class="btn" type="button">Pilih File Lain</button>
+    </section>
+  </main>
+
+  <div id="loading" hidden><div class="spinner"></div><p>Membuka file…</p></div>
+
+  <footer id="zoomBar" hidden>
+    <button id="btnZoomOut" class="icon-btn" type="button" aria-label="Perkecil">−</button>
+    <button id="btnZoomReset" type="button" aria-label="Kembalikan ukuran">100%</button>
+    <button id="btnZoomIn" class="icon-btn" type="button" aria-label="Perbesar">+</button>
+    <span id="pageInfo"></span>
+  </footer>
+
+  <!-- Tanpa atribut accept: banyak pemilih file Android menyamarkan .md/.json jika difilter. -->
+  <input id="fileInput" type="file" hidden>
+
+  <script src="vendor/purify.min.js"></script>
+  <script src="vendor/mammoth.browser.min.js"></script>
+  <script src="vendor/xlsx.full.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

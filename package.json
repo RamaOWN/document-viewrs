@@ -1,0 +1,26 @@
+{
+  "name": "document-viewer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Penampil dokumen read-only offline untuk Android",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "prepare-vendor": "node scripts/prepare-vendor.js",
+    "sync": "npm run prepare-vendor && cap sync android",
+    "serve": "npm run prepare-vendor && npx --yes http-server www -c-1 -p 8080"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.7.2",
+    "@capacitor/app": "^8.1.3",
+    "@capacitor/core": "^8.7.2",
+    "dompurify": "^3.5.2",
+    "mammoth": "^1.13.1",
+    "pdfjs-dist": "^6.5.438",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.7.2"
+  }
+}

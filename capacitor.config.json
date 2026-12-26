@@ -1,0 +1,14 @@
+{
+  "appId": "com.example.documentviewer",
+  "appName": "Document Viewer",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css"
+    }
+  }
+}
