@@ -1,0 +1,19 @@
+name: Buat Keystore Baru
+on: workflow_dispatch
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+      - run: |
+          keytool -genkey -v -keystore release-key.jks -keyalg RSA -keysize 2048 -validity 10000 -alias my-key-alias -storepass Rama2026 -keypass Rama2026 -dname "CN=RamaXya, OU=Dev, O=Personal, L=Bandung, S=JawaBarat, C=ID"
+          base64 -w 0 release-key.jks > keystore_base64.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: keystore-baru
+          path: |
+            release-key.jks
+            keystore_base64.txt
