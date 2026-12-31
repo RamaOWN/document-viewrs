@@ -26,17 +26,21 @@
 
   <main id="viewer">
     <section id="home" class="center">
-      <svg class="hero" viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H6zM14 2v5h5M9 12h7M9 16h7"/></svg>
-      <h2>Lihat dokumen secara offline</h2>
-      <p>PDF, DOCX, XLSX, XLS, CSV, TXT, MD, JSON, PNG, JPG, WEBP</p>
-      <button id="btnOpenHome" class="btn btn-large" type="button">Pilih File</button>
-      <p class="muted">Hanya baca. File tidak diubah dan tidak dikirim ke mana pun.</p>
+      <div class="glass-card">
+        <svg class="hero" viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H6zM14 2v5h5M9 12h7M9 16h7"/></svg>
+        <h2>Lihat dokumen secara offline</h2>
+        <p>PDF, DOCX, XLSX, XLS, CSV, TXT, MD, JSON, PNG, JPG, WEBP</p>
+        <button id="btnOpenHome" class="btn btn-large" type="button">Pilih File</button>
+        <p class="muted">Hanya baca. File tidak diubah dan tidak dikirim ke mana pun.</p>
+      </div>
     </section>
     <div id="content" hidden></div>
     <section id="error" class="center" role="alert" hidden>
-      <h2 id="errorTitle"></h2>
-      <p id="errorMessage"></p>
-      <button id="btnRetry" class="btn" type="button">Pilih File Lain</button>
+      <div class="glass-card">
+        <h2 id="errorTitle"></h2>
+        <p id="errorMessage"></p>
+        <button id="btnRetry" class="btn" type="button">Pilih File Lain</button>
+      </div>
     </section>
   </main>
 
