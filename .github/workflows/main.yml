@@ -1,0 +1,25 @@
+name: Generate Keystore Sementara
+on: workflow_dispatch
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Buat Keystore & Base64
+        run: |
+          keytool -genkey -v -keystore release-key.jks -keyalg RSA -keysize 2048 -validity 10000 -alias my-key-alias -storepass passwordrahasia123 -keypass passwordrahasia123 -dname "CN=RamaXya, OU=Dev, O=Personal, L=Bandung, S=JawaBarat, C=ID"
+          base64 -w 0 release-key.jks > keystore_base64.txt
+
+      - name: Upload Hasil
+        uses: actions/upload-artifact@v4
+        with:
+          name: keystore-files
+          path: |
+            release-key.jks
+            keystore_base64.txt
