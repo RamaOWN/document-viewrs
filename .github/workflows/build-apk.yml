@@ -27,6 +27,7 @@ jobs:
           npm install
           npm run build --if-present
           if [ ! -d "android" ]; then npx cap add android; fi
+          npx @capacitor/assets generate --android
           npx cap sync android
 
       - name: Build Unsigned Release APK
